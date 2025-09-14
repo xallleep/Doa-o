@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faça a Diferença - Doe Agora e Transforme Vidas</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            color: #343a40;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #2c3e50, #1a2530);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            border-radius: 0 0 20px 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 25px;
+        }
+        
+        .urgency-banner {
+            background-color: #e74c3c;
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-weight: bold;
+            margin: 20px 0;
+            border-radius: 8px;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 0.9; }
+            50% { opacity: 1; }
+            100% { opacity: 0.9; }
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            margin: 30px 0;
+            text-align: center;
+        }
+        
+        .stat-item {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            margin: 10px;
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            color: #2c3e50;
+            font-weight: bold;
+        }
+        
+        .donation-box {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+            margin: 30px 0;
+            text-align: center;
+        }
+        
+        .donation-title {
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+        
+        .pix-code {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            word-break: break-all;
+            font-size: 1.2rem;
+            border: 2px dashed #4CAF50;
+        }
+        
+        .amount-options {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+        
+        .amount-btn {
+            background: #f1f1f1;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            padding: 12px 20px;
+            margin: 8px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+        }
+        
+        .amount-btn:hover {
+            background: #e9e9e9;
+        }
+        
+        .amount-btn.selected {
+            background: #4CAF50;
+            color: white;
+            border-color: #4CAF50;
+        }
+        
+        .testimonials {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            margin: 40px 0;
+        }
+        
+        .testimonial {
+            flex: 0 0 48%;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 10px;
+        }
+        
+        .testimonial-author {
+            font-weight: bold;
+            text-align: right;
+            color: #2c3e50;
+        }
+        
+        .faq {
+            margin: 40px 0;
+        }
+        
+        .faq-item {
+            margin-bottom: 15px;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .faq-question {
+            padding: 15px;
+            background: #2c3e50;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        
+        .faq-answer {
+            padding: 15px;
+            display: none;
+        }
+        
+        .faq-answer.show {
+            display: block;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 30px;
+            background: #2c3e50;
+            color: white;
+            border-radius: 20px 20px 0 0;
+            margin-top: 40px;
+        }
+        
+        @media (max-width: 768px) {
+            .testimonial {
+                flex: 0 0 100%;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Sua Doação Transforma Vidas</h1>
+            <p class="subtitle">Junte-se a milhares de doadores e faça a diferença real na vida de quem mais precisa. Cada contribuição, por menor que seja, cria um impacto significativo.</p>
+        </div>
+    </header>
+    
+    <div class="container">
+        <div class="urgency-banner">
+            ⚠️ URGENTE: Sua ajuda é necessária agora mais do que nunca. 500 pessoas precisam de assistência imediata.
+        </div>
+        
+        <div class="stats">
+            <div class="stat-item">
+                <div class="stat-number">5.247+</div>
+                <div class="stat-label">Vidas transformadas</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">R$ 387.921</div>
+                <div class="stat-label">Doados até agora</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">98%</div>
+                <div class="stat-label">Diretamente para causas</div>
+            </div>
+        </div>
+        
+        <div class="donation-box">
+            <h2 class="donation-title">Faça sua doação via PIX</h2>
+            <p>Escaneie o QR Code ou use a chave PIX abaixo:</p>
+            
+            <div class="pix-code">
+                fo630153@gmail.com
+            </div>
+            
+            <p>Selecione um valor sugerido ou doe qualquer valor:</p>
+            
+            <div class="amount-options">
+                <button class="amount-btn" data-value="10">R$ 10</button>
+                <button class="amount-btn" data-value="25">R$ 25</button>
+                <button class="amount-btn selected" data-value="50">R$ 50</button>
+                <button class="amount-btn" data-value="100">R$ 100</button>
+                <button class="amount-btn" data-value="200">R$ 200</button>
+            </div>
+            
+            <p><strong>Após realizar a doação, seu apoio já começará a fazer diferença!</strong></p>
+        </div>
+        
+        <h2>Histórias de Impacto Real</h2>
+        <div class="testimonials">
+            <div class="testimonial">
+                <p class="testimonial-text">"Graças às doações, conseguimos fornecer alimentos para 200 famílias durante a crise. Cada contribuição fez a diferença!"</p>
+                <p class="testimonial-author">- Carla Silva, Voluntária</p>
+            </div>
+            <div class="testimonial">
+                <p class="testimonial-text">"Doei R$ 50 e recebi fotos das crianças recebendo material escolar. É incrível ver meu dinheiro fazendo diferença direta."</p>
+                <p class="testimonial-author">- Marcos Oliveira, Doador</p>
+            </div>
+        </div>
+        
+        <h2>Perguntas Frequentes</h2>
+        <div class="faq">
+            <div class="faq-item">
+                <div class="faq-question">Para onde vai o meu dinheiro?</div>
+                <div class="faq-answer">
+                    <p>98% de todas as doações são destinadas diretamente aos projetos de ajuda humanitária. Apenas 2% cobre custos operacionais essenciais.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">Como posso ter certeza de que minha doação foi recebida?</div>
+                <div class="faq-answer">
+                    <p>Todos os doadores recebem um e-mail de confirmação automaticamente. Além disso, publicamos relatórios mensais transparentes em nossas redes sociais.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">Posso doar outros valores além das opções sugeridas?</div>
+                <div class="faq-answer">
+                    <p>Sim! Você pode doar qualquer valor através da chave PIX fornecida. Cada contribuição, independente do valor, faz diferença.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <div class="container">
+            <p>© 2023 Transformando Vidas - Todas as doações são fiscalizadas e auditadas regularmente</p>
+            <p>Email: contato@transformandovidas.org.br | (11) 9999-9999</p>
+        </div>
+    </footer>
+
+    <script>
+        // Script para as FAQs
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', () => {
+                const answer = question.nextElementSibling;
+                answer.classList.toggle('show');
+            });
+        });
+        
+        // Script para os botões de valor
+        document.querySelectorAll('.amount-btn').forEach(button => {
+            button.addEventListener('click', () => {
+                document.querySelectorAll('.amount-btn').forEach(btn => {
+                    btn.classList.remove('selected');
+                });
+                button.classList.add('selected');
+            });
+        });
+        
+        // Mensagem de agradecimento ao copiar a chave PIX (conceito)
+        const pixCode = document.querySelector('.pix-code');
+        pixCode.addEventListener('click', () => {
+            const tempTextArea = document.createElement('textarea');
+            tempTextArea.value = 'fo630153@gmail.com';
+            document.body.appendChild(tempTextArea);
+            tempTextArea.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempTextArea);
+            
+            alert('Chave PIX copiada! Obrigado pela sua doação. 💙');
+        });
+    </script>
+</body>
+</html>
